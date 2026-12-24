@@ -196,3 +196,31 @@ test('Practice counter increments safely and exposes only reached milestones', a
   }
   assert.deepEqual(milestonesAt(0),[]);
 });
+
+test('The street has a building for every room, and every room is reachable from the header', () => {
+  const rooms = [...html.matchAll(/<section id="([^"]+)" class="room /g)].map((m) => m[1]);
+  assert.equal(rooms.length, 9);
+  assert.deepEqual([...html.matchAll(/data-door="([^"]+)"/g)].map((m) => m[1]), rooms);
+  const nav = html.slice(html.indexOf('<nav aria-label="Primary navigation">'), html.indexOf('</nav>'));
+  for (const id of rooms) {
+    assert.ok(nav.includes('href="#' + id + '"'), 'Header link missing: ' + id);
+    assert.ok(html.includes('class="building" href="#' + id + '"'), 'Building missing: ' + id);
+  }
+  assert.ok(html.includes('./world.js'));
+  assert.match(css, /\.js \.room\{display:none\}/, 'Rooms must stay visible when JavaScript is off');
+});
+
+test('Street routing and ball position', async () => {
+  const { BALL_ART, roomForHash, ballX, scrollFor } = await import('../world.js');
+  const find = (id) => (id === 'play' ? 'PLAY ROOM' : undefined);
+  assert.equal(roomForHash('', find), null);
+  assert.equal(roomForHash('#top', find), null);
+  assert.equal(roomForHash('#nowhere', find), null);
+  assert.equal(roomForHash('#main', find), undefined, 'the skip link must not close a room');
+  assert.equal(roomForHash('#play', find), 'PLAY ROOM');
+  assert.equal(ballX(0, 4000, 5000, 74), 74);
+  assert.equal(ballX(4000, 4000, 5000, 74), 4926);
+  assert.equal(ballX(0, 0, 900, 74), 74);
+  assert.ok(Math.abs(ballX(scrollFor(2100, 4000, 5000, 74), 4000, 5000, 74) - 2100) < 1e-6);
+  for (const art of Object.values(BALL_ART)) assert.ok(html.includes('id="art-' + art + '"'), 'Ball art missing: ' + art);
+});

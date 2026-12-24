@@ -62,7 +62,7 @@ export function initArena({ canvas, stage, toggle, reducedMotion }) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    orbit.scale.setScalar(width < 420 ? .69 : width < 600 ? .82 : 1);
+    orbit.scale.setScalar(Math.min(1.25, camera.aspect * .8)); // fit the jumbotron screen
     render();
   }
   async function load() {
@@ -177,6 +177,7 @@ export function initArena({ canvas, stage, toggle, reducedMotion }) {
     const observer = new IntersectionObserver((entries) => {
       visible = entries.some((entry) => entry.isIntersecting);
       if (visible && !loaded) load();
+      else if (visible) resize(); // the window may have changed while a room was open
       sync();
     }, { threshold: 0.05 });
     observer.observe(stage);

@@ -18,7 +18,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 // go/where: the game that earns the badge (the badge card and NEXT UP link there).
 // near: the status line in that game; the unlock banner appears right after it.
 const BADGES = {
-  explorer: { name: 'THE EXPLORER', hint: 'scroll down to the teams', go: '#teams', where: 'the teams', near: 'theme-status' },
+  explorer: { name: 'THE EXPLORER', hint: 'visit the teams', go: '#teams', where: 'the teams', near: 'theme-status' },
   team: { name: 'TEAM SPIRIT', hint: 'pick a team to change the arena colors', go: '#teams', where: 'the teams', near: 'theme-status' },
   shooter: { name: 'SHARP SHOOTER', hint: 'make a three in Shoot the Three', go: '#play', where: 'Shoot the Three', near: 'shot-message' },
   trivia: { name: 'TRIVIA FINISHER', hint: 'finish any Quiz Hall deck', go: '#trivia', where: 'Quiz Hall', near: 'trivia-feedback' },
@@ -72,10 +72,13 @@ function renderBadges() {
   }
 }
 // Unlock banner: shown in the game where the badge was earned, so the
-// celebration lands where Ethan is looking. It stays about 5 seconds, longer
+// celebration lands where Ethan is looking. It floats over the room so it never
+// pushes the game controls. It stays about 5 seconds, longer
 // while it has keyboard focus, and can be dismissed.
 const banners = new Map();
 function hideBanner(banner) {
+  // Keyboard users go back to the control they were using, not to the top of the page.
+  if (banner.wrap.contains(document.activeElement)) banner.returnTo?.focus({ preventScroll: true });
   window.clearTimeout(banner.timer);
   banner.timer = 0;
   banner.wrap.hidden = true;
@@ -99,7 +102,9 @@ function bannerFor(anchorId) {
   anchor.after(wrap);
   const banner = { wrap, text, timer: 0 };
   close.addEventListener('click', () => hideBanner(banner));
-  wrap.addEventListener('focusin', () => { window.clearTimeout(banner.timer); banner.timer = 0; });
+  wrap.addEventListener('focusin', (event) => {
+    if (event.relatedTarget && !wrap.contains(event.relatedTarget)) banner.returnTo = event.relatedTarget;
+    window.clearTimeout(banner.timer); banner.timer = 0; });
   wrap.addEventListener('focusout', (event) => {
     if (!wrap.hidden && !wrap.contains(event.relatedTarget)) banner.timer = window.setTimeout(() => hideBanner(banner), 5000);
   });
@@ -130,6 +135,7 @@ function earnBadge(id) {
   storage.set('badges', unlocked);
   renderBadges();
   showUnlockBanner(names, BADGES[id].near);
+  document.dispatchEvent(new CustomEvent('arena:unlocked', { detail: id }));
 }
 renderBadges();
 // Other modules (playbook.js) announce badges with an 'arena:badge' event.
@@ -150,18 +156,8 @@ document.querySelectorAll('[data-theme]').forEach((button) => button.addEventLis
   setTheme(button.dataset.theme);
   earnBadge('team');
 }));
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
-      earnBadge('explorer');
-      observer.disconnect();
-    }
-  }, { threshold: 0.2 });
-  observer.observe($('teams'));
-} else {
-  $('teams').addEventListener('pointerenter', () => earnBadge('explorer'), { once: true });
-  document.querySelector('a[href="#teams"]').addEventListener('click', () => earnBadge('explorer'), { once: true });
-}
+// world.js announces each room as it opens.
+document.addEventListener('arena:room', (event) => { if (event.detail === 'teams') earnBadge('explorer'); });
 
 // Shoot the Three: a fully local ten-shot timing game.
 let shotBest = Number(storage.get('shotBest', 0)) || 0;

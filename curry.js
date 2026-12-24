@@ -65,6 +65,7 @@ function initCourt() {
       spot.setAttribute('aria-pressed', String(i === state.spot));
       spot.querySelector('.curry-spot-state').textContent = i > state.unlocked ? 'LOCKED · MAKE 3 IN A ROW TO UNLOCK' : state.best[i] === 3 ? 'CLEARED ✓ · BEST: 3 IN A ROW' : 'UNLOCKED ✓ · BEST: ' + state.best[i] + ' IN A ROW';
     });
+    $('curry-range').setAttribute('data-spot', String(state.spot)); // the hoop looks farther away at each spot
     $('curry-current').textContent = current.label + ' · ' + current.distance;
     $('curry-story').textContent = current.story;
     $('curry-streak').textContent = 'STREAK: ' + state.streak[state.spot] + '/3';
