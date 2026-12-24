@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b18">
+  <meta name="theme-color" content="#16213e">
   <meta name="description" content="Ethan's Arena: a sports-inspired universe with interactive games, trivia, and adventures.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ethan's Arena">
@@ -13,86 +13,161 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');if(/^#(?!top$|main$)./.test(location.hash))document.documentElement.classList.add('deep');</script>
   <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./world.js"></script>
   <script type="module" src="./app.js"></script>
   <script type="module" src="./playbook.js"></script>
   <script type="module" src="./curry.js"></script>
 </head>
 <body data-team="arena">
   <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="art-football" viewBox="0 0 100 100"><path d="M4 50Q26 16 50 16t46 34Q74 84 50 84T4 50z" fill="#9c4a1a"/><path d="M22 28q8 22 0 44M78 28q-8 22 0 44" fill="none" stroke="#fff" stroke-width="7"/><path d="M34 38h32M41 31v14M50 31v14M59 31v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="art-basketball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#ff8f3c"/><path d="M3 50h94M50 3v94M18 16q30 34 0 68M82 16q-30 34 0 68" fill="none" stroke="#5e2a0c" stroke-width="4.500"/></symbol>
+    <symbol id="art-puck" viewBox="0 0 100 100"><path d="M4 42v20c0 13 20 23 46 23s46-10 46-23V42z" fill="#10141f"/><path d="M6.500 58c2 11 20 20 43.500 20s41.500-9 43.500-20" fill="none" stroke="#d3b46c" stroke-width="5"/><ellipse cx="50" cy="41" rx="46" ry="22" fill="#39435c"/></symbol>
+    <symbol id="art-star" viewBox="0 0 100 100"><path d="M50 4l13 30 32 3-24 22 7 33-28-17-28 17 7-33L5 37l32-3z" fill="#ffd23f"/></symbol>
+    <symbol id="art-playball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#ff4d3d"/><path d="M50 14l9 24 26 1-20 16 7 25-22-15-22 15 7-25-20-16 26-1z" fill="#fff"/></symbol>
+  </svg>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Ethan's Arena, back to top">ETHAN<span> // </span>ARENA</a>
     <nav aria-label="Primary navigation">
       <a href="#teams">TEAMS</a>
+      <a href="#ethans-game">ETHAN'S GAME</a>
       <a href="#playbook">PLAYBOOK</a>
       <a href="#play">PLAY</a>
       <a href="#curry-range">COURT</a>
       <a href="#trivia">TRIVIA</a>
-      <a href="#adventures">ADVENTURES</a>
+      <a href="#numbers">NUMBERS</a>
       <a href="#trophies">TROPHIES</a>
+      <a href="#adventures">ADVENTURES</a>
     </nav>
     <button id="motion" class="outline-button motion-toggle" type="button" aria-pressed="true">3D: ON</button>
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">WELCOME TO THE NEXT LEVEL <span class="live-dot" aria-hidden="true"></span></p>
-        <h1 id="hero-title">THIS IS <span>ETHAN'S</span> ARENA.</h1>
-        <p class="lead">Big plays. Bigger dreams. Football, basketball, hockey, and adventures worth remembering. Your world. Your rules.</p>
-        <div class="hero-actions">
-          <a class="button" href="#play">START PLAYING <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#teams">MEET THE TEAMS <span aria-hidden="true">↓</span></a>
+    <section class="street" id="top" aria-labelledby="hero-title">
+      <div class="sky" aria-hidden="true"><span class="sun"></span><span class="clouds"></span><span class="hills hills-back"></span><span class="hills hills-front"></span></div>
+      <div class="street-scroll" id="street-scroll">
+        <div class="street-world" id="street-world">
+          <div class="gate">
+            <p class="eyebrow">WELCOME TO THE NEXT LEVEL</p>
+            <h1 id="hero-title">THIS IS <span>ETHAN'S</span> ARENA.</h1>
+            <p class="lead">Big plays. Bigger dreams. Football, basketball, hockey, and adventures worth remembering. Your world. Your rules.</p>
+            <div class="hero-actions">
+              <a class="button" href="#play">START PLAYING <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#teams">MEET THE TEAMS <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="jumbotron">
+            <div class="hero-stage" id="hero-stage" role="img" aria-label="Sports arena illustration with a football, basketball, and hockey puck">
+              <div class="arena-fallback" aria-hidden="true"><svg><use href="#art-football"/></svg><svg><use href="#art-basketball"/></svg><svg><use href="#art-puck"/></svg></div>
+              <canvas id="scene" aria-hidden="true"></canvas>
+            </div>
+            <div class="stage-label" aria-hidden="true">THE HOME COURT</div>
+          </div>
+          <div class="hero-stats" role="group" aria-label="Arena highlights">
+            <div><strong>03</strong><span>FAVORITE TEAMS</span></div>
+            <div><strong>∞</strong><span>WAYS TO PLAY</span></div>
+            <div><strong>01</strong><span>YOUR UNIVERSE</span></div>
+          </div>
+          <ul class="stops" aria-label="Rooms of the arena">
+        <li class="stop"><a class="building" href="#teams" data-door="teams" aria-label="Go in: Teams"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 470 400" width="470" height="400" aria-hidden="true" focusable="false">
+<g><path d="M95 190V40M235 170V14M375 190V40" stroke="#16213e" stroke-width="7" stroke-linecap="round"/>
+<path class="flag" d="M99 44l78 20-78 26z" fill="#fb4f14"/><path class="flag" d="M239 18l78 20-78 26z" fill="#ffc72c"/><path class="flag" d="M379 44l74 20-74 26z" fill="#b4975a"/></g>
+<path d="M18 400 46 196q189-66 378 0l28 204z" fill="#e8eef9"/><path d="M34 282l-6 40q207-52 414 0l-6-40q-201-50-402 0z" fill="var(--team)"/>
+<g fill="#7f93b8"><path d="M66 400v-46a18 18 0 0 1 36 0v46zM122 400v-52a18 18 0 0 1 36 0v52zM312 400v-52a18 18 0 0 1 36 0v52zM368 400v-46a18 18 0 0 1 36 0v46z"/></g><rect x="110" y="190" width="250" height="62" rx="10" fill="#16213e"/><text class="b-sign" x="235.0" y="221.0" fill="#fff" font-size="46" textLength="218" lengthAdjust="spacingAndGlyphs">TEAMS</text><path class="b-door" d="M196 400v-69a39 39 0 0 1 78 0v69z"/><circle cx="262" cy="366" r="4" fill="#ffd23f"/></svg></a></li>
+        <li class="stop"><a class="building" href="#ethans-game" data-door="ethans-game" aria-label="Go in: Ethan's Game"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" focusable="false">
+<path d="M172 400c14-70 8-120-4-190h66c-10 70-14 120 6 190z" fill="#8a5a34"/>
+<g fill="#2f9e44"><circle cx="90" cy="140" r="78"/><circle cx="310" cy="140" r="82"/><circle cx="200" cy="84" r="84"/></g><g fill="#51cf66"><circle cx="120" cy="96" r="42"/><circle cx="282" cy="92" r="40"/></g>
+<path d="M70 262h262v18H70z" fill="#5e3a1e"/><path d="M96 142h208v122H96z" fill="#ffb347"/><path d="M76 148 200 72l124 76z" fill="#e03131"/>
+<path d="M96 170h208M96 236h208" stroke="#e8912a" stroke-width="4"/><circle cx="262" cy="222" r="19" fill="#bfeaff" stroke="#5e3a1e" stroke-width="6"/>
+<path d="M118 280v120M158 280v120M118 306h40M118 334h40M118 362h40" stroke="#5e3a1e" stroke-width="9" stroke-linecap="round"/><rect x="58" y="150" width="284" height="48" rx="10" fill="#fff"/><text class="b-sign" x="200.0" y="174.0" fill="#16213e" font-size="30" textLength="252" lengthAdjust="spacingAndGlyphs">ETHAN'S GAME</text><path class="b-door" d="M112 264v-40a22 22 0 0 1 44 0v40z"/></svg></a></li>
+        <li class="stop"><a class="building" href="#playbook" data-door="playbook" aria-label="Go in: The Playbook"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 520 400" width="520" height="400" aria-hidden="true" focusable="false">
+<path d="M52 400V262M22 262h92M22 262V96M114 262V96" transform="translate(-6 0)" stroke="#ffd23f" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M136 230h352v170H136z" fill="#b5482f"/><path d="M136 262h352M136 300h352M136 338h352M136 374h352" stroke="#93361f" stroke-width="4"/>
+<rect x="124" y="54" width="376" height="190" rx="12" fill="#8a5a34"/><rect x="140" y="70" width="344" height="158" rx="4" fill="#1d5c40"/>
+<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="186" cy="196" r="13"/><circle cx="262" cy="196" r="13"/><circle cx="432" cy="196" r="13"/><path d="M214 146l18 18m0-18-18 18M322 146l18 18m0-18-18 18M392 146l18 18m0-18-18 18"/><path stroke="#ffd23f" stroke-dasharray="12 11" d="M186 174v-34h-22M262 174q10-34 98-16l-14-12m14 12-15 9"/></g><rect x="146" y="18" width="332" height="56" rx="10" fill="#16213e"/><text class="b-sign" x="312.0" y="46.0" fill="#fff" font-size="34" textLength="300" lengthAdjust="spacingAndGlyphs">THE PLAYBOOK</text><path class="b-door" d="M278 400v-68a36 36 0 0 1 72 0v68z"/><circle cx="338" cy="366" r="4" fill="#ffd23f"/></svg></a></li>
+        <li class="stop"><a class="building" href="#play" data-door="play" aria-label="Go in: Shoot the Three"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 400 400" width="400" height="400" aria-hidden="true" focusable="false">
+<path d="M190 60h20v340h-20z" fill="#5b6b8c"/><path d="M60 300h280v100H60z" fill="#ff8f3c"/><path d="M40 300 74 262h252l34 38z" fill="#d9480f"/>
+<rect x="62" y="22" width="276" height="180" rx="12" fill="#fff" stroke="#16213e" stroke-width="9"/><path d="M152 118h96v66h-96z" fill="none" stroke="#e03131" stroke-width="8"/>
+<path d="M148 196l16 62h72l16-62M170 200l8 56M200 200v58M230 200l-8 56M156 226h88" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="200" cy="194" rx="56" ry="11" fill="none" stroke="#ff5a1f" stroke-width="10"/><rect x="80" y="42" width="240" height="54" rx="10" fill="#16213e"/><text class="b-sign" x="200.0" y="69.0" fill="#fff" font-size="26" textLength="216" lengthAdjust="spacingAndGlyphs">SHOOT THE THREE</text><path class="b-door" d="M164 400v-60a36 36 0 0 1 72 0v60z"/><circle cx="224" cy="366" r="4" fill="#ffd23f"/></svg></a></li>
+        <li class="stop"><a class="building" href="#curry-range" data-door="curry-range" aria-label="Go in: Curry Range"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 330 400" width="330" height="400" aria-hidden="true" focusable="false">
+<path d="M62 400 96 130h138l34 270z" fill="#1d428a"/><path d="M90.500 176h149l7 54H83.700zM76.900 284h176.300l7 54H70z" fill="#ffc72c"/>
+<path d="M78 112h174v22H78z" fill="#16213e"/><circle cx="165" cy="64" r="50" fill="#ff8f3c"/><path d="M115 64h100M165 14v100M130 28q30 36 0 72M200 28q-30 36 0 72" fill="none" stroke="#5e2a0c" stroke-width="5"/><rect x="20" y="212" width="290" height="58" rx="10" fill="#fff"/><text class="b-sign" x="165.0" y="241.0" fill="#1d428a" font-size="36" textLength="258" lengthAdjust="spacingAndGlyphs">CURRY RANGE</text><path class="b-door" d="M131 400v-66a34 34 0 0 1 68 0v66z"/><circle cx="187" cy="366" r="4" fill="#ffd23f"/></svg></a></li>
+        <li class="stop"><a class="building" href="#trivia" data-door="trivia" aria-label="Go in: Quiz Hall"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 480 400" width="480" height="400" aria-hidden="true" focusable="false">
+<path d="M34 176h412v224H34z" fill="#ffe3ec"/><path d="M14 178 240 48l226 130z" fill="#c2255c"/><circle cx="240" cy="128" r="28" fill="#ffd23f"/><text class="b-sign" x="240" y="129" font-size="38" fill="#16213e">?</text>
+<g fill="#fff" stroke="#f3a6c0" stroke-width="4"><path d="M54 262h42v138H54zM124 262h42v138h-42zM314 262h42v138h-42zM384 262h42v138h-42z"/></g>
+<rect x="24" y="184" width="432" height="80" rx="12" fill="#ffd23f"/><g class="bulbs" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 22"><rect x="33" y="193" width="414" height="62" rx="8"/></g><rect x="48" y="203" width="384" height="42" rx="10" fill="#c2255c"/><text class="b-sign" x="240.0" y="224.0" fill="#fff" font-size="36" textLength="284" lengthAdjust="spacingAndGlyphs">QUIZ HALL</text><path class="b-door" d="M200 400v-76a40 40 0 0 1 80 0v76z"/><circle cx="268" cy="366" r="4" fill="#ffd23f"/></svg></a></li>
+        <li class="stop"><a class="building" href="#numbers" data-door="numbers" aria-label="Go in: Number Game"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 440 400" width="440" height="400" aria-hidden="true" focusable="false">
+<path d="M30 150h380v250H30z" fill="#0b7285"/><rect x="50" y="230" width="222" height="128" rx="8" fill="#d8f7ff"/><path d="M58 244h206" stroke="#16213e" stroke-width="6"/>
+<g><path d="M76 252l22-8q9 10 18 0l22 8 8 28-16 5v62H84v-62l-16-5z" fill="#fb4f14"/><path d="M184 252l22-8q9 10 18 0l22 8 8 28-16 5v62h-46v-62l-16-5z" fill="#1d428a"/><g fill="#fff" font-size="38"><text class="b-sign" x="107" y="308">?</text><text class="b-sign" x="215" y="308">?</text></g></g>
+<path d="M14 150h412l14 50H0z" fill="#fff"/><path d="M14 150h52l-8 50H0zM118 150h52l-2 50h-55zM222 150h52l8 50h-56zM326 150h52l16 50h-56z" fill="#e03131"/>
+<g><path d="M0 200a28 18 0 0 0 58 0zM113 200a28 18 0 0 0 55 0zM226 200a28 18 0 0 0 56 0zM338 200a28 18 0 0 0 56 0z" fill="#e03131"/><path d="M58 200a28 18 0 0 0 55 0zM168 200a28 18 0 0 0 58 0zM282 200a28 18 0 0 0 56 0zM394 200a23 18 0 0 0 46 0z" fill="#fff"/></g><rect x="50" y="84" width="340" height="62" rx="10" fill="#16213e"/><text class="b-sign" x="220.0" y="115.0" fill="#fff" font-size="38" textLength="308" lengthAdjust="spacingAndGlyphs">NUMBER GAME</text><path class="b-door" d="M304 400v-89a37 37 0 0 1 74 0v89z"/><circle cx="366" cy="366" r="4" fill="#ffd23f"/></svg></a></li>
+        <li class="stop"><a class="building" href="#trophies" data-door="trophies" aria-label="Go in: Trophy Case"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 420 400" width="420" height="400" aria-hidden="true" focusable="false">
+<path d="M96 60H34c-6 84 36 126 88 130M324 60h62c6 84-36 126-88 130" fill="none" stroke="#e59a00" stroke-width="22" stroke-linecap="round"/>
+<path d="M82 24h256c0 130-24 220-94 238v40h-68v-40C106 244 82 154 82 24z" fill="#ffc727"/><path d="M110 40c2 90 14 150 44 184-10-50-16-110-14-184z" fill="#ffe58a"/><rect x="70" y="12" width="280" height="24" rx="12" fill="#ffdb5c"/>
+<path d="M110 296h200v28H110z" fill="#e59a00"/><path d="M74 322h272v78H74z" fill="#7a4420"/><rect x="104" y="96" width="212" height="56" rx="10" fill="#16213e"/><text class="b-sign" x="210.0" y="124.0" fill="#fff" font-size="32" textLength="180" lengthAdjust="spacingAndGlyphs">TROPHIES</text><path class="b-door" d="M176 400v-46a34 34 0 0 1 68 0v46z"/></svg></a></li>
+        <li class="stop"><a class="building" href="#adventures" data-door="adventures" aria-label="Go in: Adventure Mode"><span class="enter-tag" aria-hidden="true">GO IN</span><svg viewBox="0 0 560 400" width="560" height="400" aria-hidden="true" focusable="false">
+<path d="M0 400 34 226h112l22 46h84l26-84h132l24 70h62l64 142z" fill="#e8590c"/><path d="M34 226h112l6 20H30zM278 188h132l8 22H271z" fill="#ffa94d"/>
+<path d="M452 400V214M452 312h-34v-44M452 340h36v-50" stroke="#2b8a3e" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 400V150M326 400V150" stroke="#5b6b8c" stroke-width="12"/><path d="M196 0l17 38 40-12-12 40 38 17-38 17 12 40-40-12-17 38-17-38-40 12 12-40-38-17 38-17-12-40 40 12z" fill="#ffd23f"/><path d="M28 134 196 84l168 50-168 60z" fill="none"/><rect x="26" y="112" width="340" height="84" rx="10" fill="#fff"/><text class="b-sign" x="196.0" y="154.0" fill="#fff" font-size="34" textLength="308" lengthAdjust="spacingAndGlyphs"></text><rect x="34" y="120" width="324" height="68" rx="8" fill="#c2255c"/><text class="b-sign" x="196" y="155" fill="#fff" font-size="34" textLength="292" lengthAdjust="spacingAndGlyphs">ADVENTURE</text><path class="b-door" d="M150 400v-70a46 46 0 0 1 92 0v70z"/></svg></a></li>
+          </ul>
+          <footer class="street-end"><strong>ETHAN // ARENA</strong><span>BUILT TO PLAY. MADE TO EXPLORE.</span><a href="#top">BACK TO TOP <span aria-hidden="true">↺</span></a></footer>
+          <div class="hero-ball" id="hero-ball" aria-hidden="true"><span class="ball-shadow"></span><span class="ball-hop"><span class="ball-squash"><svg class="ball-skin" id="ball-skin"><use id="ball-art" href="#art-playball"/></svg><span class="ball-eyes"><i></i><i></i></span></span></span></div>
         </div>
       </div>
-      <div class="hero-stage" id="hero-stage" aria-label="Sports arena illustration with a football, basketball, and hockey puck">
-        <div class="stage-grid" aria-hidden="true"></div>
-        <div class="stage-glow" aria-hidden="true"></div>
-        <div class="arena-fallback" aria-hidden="true"><span>🏈</span><span>🏀</span><span>🏒</span></div>
-        <canvas id="scene" aria-hidden="true"></canvas>
-        <div class="stage-label" aria-hidden="true"><span class="stage-label-dot"></span> THE HOME COURT</div>
-      </div>
-      <div class="hero-stats" aria-label="Arena highlights">
-        <div><strong>03</strong><span>FAVORITE TEAMS</span></div>
-        <div><strong>∞</strong><span>WAYS TO PLAY</span></div>
-        <div><strong>01</strong><span>YOUR UNIVERSE</span></div>
+      <div class="street-controls" role="group" aria-label="Roll the ball">
+        <button type="button" class="pad-button" data-roll="-1" aria-label="Roll left">◀</button>
+        <button type="button" class="pad-button" data-roll="1" aria-label="Roll right">▶</button>
+        <p class="street-hint" aria-hidden="true">Arrow keys roll. Space jumps. Enter goes in.</p>
+        <button type="button" class="pad-button jump-button" id="jump-button">JUMP</button>
       </div>
     </section>
 
-    <section id="teams" class="section-shell" aria-labelledby="teams-title">
-      <div class="section-heading"><div><p class="eyebrow">THE STARTING LINEUP</p><h2 id="teams-title">LEGENDS <em>ONLY.</em></h2></div><p>Pick a team to change the entire arena. Your choice stays on this device.</p></div>
+    <section id="teams" class="room room-teams" aria-labelledby="teams-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">THE STARTING LINEUP</p><h2 tabindex="-1" id="teams-title">LEGENDS <em>ONLY.</em></h2><p class="room-intro">Pick a team to change the entire arena. Your choice stays on this device.</p></header>
+        <div class="room-body">
       <div class="team-grid">
         <article class="team-card bengals" data-card="bengals">
-          <span class="team-league">NFL // WHO DEY</span><span class="team-art football-art" aria-hidden="true">🏈</span>
+          <span class="team-league">NFL // WHO DEY</span><svg class="team-art" aria-hidden="true" focusable="false"><use href="#art-football"/></svg>
           <h3>CINCINNATI<br>BENGALS</h3><p>Orange and black. Big-game energy. Every touchdown deserves a roar.</p>
           <button class="team-select" type="button" data-theme="bengals" aria-pressed="false">WEAR THE STRIPES <span aria-hidden="true">↗</span></button>
         </article>
         <article class="team-card warriors" data-card="warriors">
-          <span class="team-league">NBA // DUB NATION</span><span class="team-art basketball-art" aria-hidden="true">🏀</span>
+          <span class="team-league">NBA // DUB NATION</span><svg class="team-art" aria-hidden="true" focusable="false"><use href="#art-basketball"/></svg>
           <h3>GOLDEN STATE<br>WARRIORS</h3><p>Deep threes, clutch shots, and the magic of Stephen Curry.</p>
           <button class="team-select" type="button" data-theme="warriors" aria-pressed="false">GO GOLDEN <span aria-hidden="true">↗</span></button>
         </article>
         <article class="team-card knights" data-card="knights">
-          <span class="team-league">NHL // VEGAS BORN</span><span class="team-art hockey-art" aria-hidden="true">🏒</span>
+          <span class="team-league">NHL // VEGAS BORN</span><svg class="team-art" aria-hidden="true" focusable="false"><use href="#art-puck"/></svg>
           <h3>VEGAS GOLDEN<br>KNIGHTS</h3><p>Fast skates, fearless plays, and the thrill of Vegas hockey.</p>
           <button class="team-select" type="button" data-theme="knights" aria-pressed="false">GO KNIGHTS GO <span aria-hidden="true">↗</span></button>
         </article>
       </div>
       <div class="theme-status" aria-live="polite" id="theme-status">Arena colors are on. Choose a team to switch.</div>
-    </section>
-
-    <section class="section-shell personal-section" aria-labelledby="personal-title">
-      <div class="section-heading"><div><p class="eyebrow">BUILT FOR ONE PLAYER</p><h2 id="personal-title">ETHAN'S <em>GAME.</em></h2></div><p>Not just teams on a screen. This is about what makes the game yours.</p></div>
-      <div class="personal-grid">
-        <article><span class="personal-number">01 / FIELD</span><div class="personal-icon" aria-hidden="true">⚑</div><h3>FLAG FOOTBALL</h3><p>Fast routes, clever plays, and the thrill of getting open.</p></article>
-        <article><span class="personal-number">02 / COURT</span><div class="personal-icon" aria-hidden="true">◎</div><h3>CURRY RANGE</h3><p>Inspired by Stephen Curry's fearless shots from way downtown.</p></article>
-        <article><span class="personal-number">03 / ADVENTURE</span><div class="personal-icon" aria-hidden="true">✦</div><h3>VEGAS WITH DAD</h3><p>Trips, laughs, and memories that matter more than any scoreboard.</p></article>
+    
+        </div>
       </div>
     </section>
-
-    <section id="playbook" class="section-shell playbook-section" aria-labelledby="playbook-title">
-      <div class="section-heading"><div><p class="eyebrow">COACH'S BOARD</p><h2 id="playbook-title">THE <em>PLAYBOOK.</em></h2></div><p>Draw it. Run it. Name it. This is your board — design the play, watch it unfold, and keep the ones that score.</p></div>
+    <section id="ethans-game" class="room room-ethans-game" aria-labelledby="personal-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">BUILT FOR ONE PLAYER</p><h2 tabindex="-1" id="personal-title">ETHAN'S <em>GAME.</em></h2><p class="room-intro">Not just teams on a screen. This is about what makes the game yours.</p></header>
+        <div class="room-body">
+        <div class="personal-grid">
+          <article class="trade-card tc-1"><div class="tc-art"><svg aria-hidden="true" focusable="false"><use href="#art-football"/></svg></div><span class="personal-number">01 / FIELD</span><h3>FLAG FOOTBALL</h3><p>Fast routes, clever plays, and the thrill of getting open.</p></article>
+          <article class="trade-card tc-2"><div class="tc-art"><svg aria-hidden="true" focusable="false"><use href="#art-basketball"/></svg></div><span class="personal-number">02 / COURT</span><h3>CURRY RANGE</h3><p>Inspired by Stephen Curry's fearless shots from way downtown.</p></article>
+          <article class="trade-card tc-3"><div class="tc-art"><svg aria-hidden="true" focusable="false"><use href="#art-star"/></svg></div><span class="personal-number">03 / ADVENTURE</span><h3>VEGAS WITH DAD</h3><p>Trips, laughs, and memories that matter more than any scoreboard.</p></article>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section id="playbook" class="room room-playbook" aria-labelledby="playbook-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">COACH'S BOARD</p><h2 tabindex="-1" id="playbook-title">THE <em>PLAYBOOK.</em></h2><p class="room-intro">Draw it. Run it. Name it. This is your board — design the play, watch it unfold, and keep the ones that score.</p></header>
+        <div class="room-body">
       <div class="playbook-layout">
         <div class="playbook-board">
           <div class="playbook-field-wrap" id="playbook-field-wrap">
@@ -144,10 +219,14 @@
           <p class="playbook-hint" id="playbook-empty">No plays saved yet. Draw one above.</p>
         </div>
       </div>
+    
+        </div>
+      </div>
     </section>
-
-    <section id="play" class="section-shell game-section" aria-labelledby="play-title">
-      <div class="section-heading"><div><p class="eyebrow">THE SKILL CHALLENGE</p><h2 id="play-title">SHOOT THE <em>THREE.</em></h2></div><p>Time the release. Hit the green zone. Ten shots to set your high score.</p></div>
+    <section id="play" class="room room-play" aria-labelledby="play-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">THE SKILL CHALLENGE</p><h2 tabindex="-1" id="play-title">SHOOT THE <em>THREE.</em></h2><p class="room-intro">Time the release. Hit the green zone. Ten shots to set your high score.</p></header>
+        <div class="room-body">
       <div class="game-layout">
         <div class="game-panel">
           <div class="scoreboard"><div><span>BUCKETS</span><strong id="shot-score">00</strong></div><div><span>SHOT</span><strong id="shot-round">0 / 10</strong></div><div><span>PERSONAL BEST</span><strong id="shot-best">00</strong></div></div>
@@ -160,10 +239,14 @@
         </div>
         <aside class="game-aside"><span class="mini-label">COACH'S PLAYBOOK</span><h3>THE PERFECT RELEASE</h3><p>Watch the marker sweep across the meter. Release inside the green window to score. Every round gives you ten attempts.</p><p>Works with touch, mouse, or keyboard. Your personal best is saved only in this browser.</p><div class="aside-stat">10 <span>SHOTS / ROUND</span></div></aside>
       </div>
+    
+        </div>
+      </div>
     </section>
-
-    <section id="curry-range" class="section-shell" aria-labelledby="curry-range-title">
-      <div class="section-heading"><div><p class="eyebrow">HOW FAR CAN YOU SHOOT?</p><h2 id="curry-range-title">CURRY <em>RANGE.</em></h2></div><p>Stephen Curry shoots from places other players won't even try. Climb the ladder — five spots, farther every time. Make three in a row at a spot to unlock the next one.</p></div>
+    <section id="curry-range" class="room room-curry-range" aria-labelledby="curry-range-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">HOW FAR CAN YOU SHOOT?</p><h2 tabindex="-1" id="curry-range-title">CURRY <em>RANGE.</em></h2><p class="room-intro">Stephen Curry shoots from places other players won't even try. Climb the ladder — five spots, farther every time. Make three in a row at a spot to unlock the next one.</p></header>
+        <div class="room-body">
       <div class="curry-layout">
         <div class="curry-ladder" role="group" aria-label="Choose a shooting spot">
           <button class="curry-spot" data-curry-spot="ft" type="button" aria-pressed="true"><strong>Free-Throw Line <small>15 ft</small></strong><span class="curry-spot-state">UNLOCKED · BEST: 0 IN A ROW</span></button>
@@ -203,10 +286,14 @@
         <button id="record-reset" class="outline-button" type="button">RESET MY COUNT</button>
         <div id="record-confirm" hidden role="group" aria-labelledby="record-confirm-title"><p id="record-confirm-title">Are you sure? Reset only your lifetime practice count to zero?</p><button id="record-yes" class="outline-button" type="button">YES</button> <button id="record-no" class="outline-button" type="button">NO</button></div>
       </div>
+    
+        </div>
+      </div>
     </section>
-
-    <section id="trivia" class="section-shell trivia-section" aria-labelledby="trivia-title">
-      <div class="section-heading"><div><p class="eyebrow">QUIZ HALL</p><h2 id="trivia-title">TRIVIA <em>BLITZ.</em></h2></div><p>Three decks. Twenty-four questions. Pick your game.</p></div>
+    <section id="trivia" class="room room-trivia" aria-labelledby="trivia-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">QUIZ HALL</p><h2 tabindex="-1" id="trivia-title">TRIVIA <em>BLITZ.</em></h2><p class="room-intro">Three decks. Twenty-four questions. Pick your game.</p></header>
+        <div class="room-body">
       <div class="trivia-panel">
         <div class="deck-picker" role="group" aria-label="Choose a trivia deck">
           <button class="outline-button deck-select" type="button" data-deck="football" aria-pressed="false">FOOTBALL</button>
@@ -222,10 +309,14 @@
         <button id="trivia-next" class="button" type="button" hidden>NEXT QUESTION <span aria-hidden="true">↗</span></button>
         <button id="trivia-restart" class="outline-button" type="button">RESTART TRIVIA</button>
       </div>
+    
+        </div>
+      </div>
     </section>
-
-    <section id="numbers" class="section-shell trivia-section" aria-labelledby="numbers-title">
-      <div class="section-heading"><div><p class="eyebrow">WHO WEARS WHAT?</p><h2 id="numbers-title">NUMBER <em>GAME.</em></h2></div><p>Every legend has a number. Match the player to the jersey — six rounds, three choices each.</p></div>
+    <section id="numbers" class="room room-numbers" aria-labelledby="numbers-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">WHO WEARS WHAT?</p><h2 tabindex="-1" id="numbers-title">NUMBER <em>GAME.</em></h2><p class="room-intro">Every legend has a number. Match the player to the jersey — six rounds, three choices each.</p></header>
+        <div class="room-body">
       <div class="trivia-panel">
         <div class="trivia-topline"><span id="number-progress">QUESTION 1 OF 6</span><span id="number-streak">STREAK: 0</span><span id="number-best">BEST: 0 / 6</span></div>
         <h3 id="number-question">Who wears what?</h3>
@@ -235,10 +326,14 @@
         <button id="number-next" class="button" type="button" hidden>NEXT QUESTION <span aria-hidden="true">↗</span></button>
         <button id="number-restart" class="outline-button" type="button">RESTART NUMBER GAME</button>
       </div>
+    
+        </div>
+      </div>
     </section>
-
-    <section id="trophies" class="section-shell badges-section" aria-labelledby="badges-title">
-      <div class="section-heading"><div><p class="eyebrow">YOUR TROPHY CASE</p><h2 id="badges-title">EARN YOUR <em>STRIPES.</em></h2></div><p>Thirteen badges, one shelf. Some unlock in rooms of the arena that are still being built. Progress is saved on this device, no account needed.</p></div>
+    <section id="trophies" class="room room-trophies" aria-labelledby="badges-title">
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">YOUR TROPHY CASE</p><h2 tabindex="-1" id="badges-title">EARN YOUR <em>STRIPES.</em></h2><p class="room-intro">Thirteen badges, one shelf. Some unlock in rooms of the arena that are still being built. Progress is saved on this device, no account needed.</p></header>
+        <div class="room-body">
       <p class="badge-progress" id="badge-progress">0 OF 13 UNLOCKED</p>
       <p class="badge-next" id="badge-next"></p>
       <div class="badge-grid">
@@ -256,20 +351,24 @@
         <div class="achievement" data-badge="journalist" data-soon><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19Z M14 7l3 3"/></svg></span><strong>JOURNALIST</strong><small>Write your first moment in the Journal</small></div>
         <div class="achievement" data-badge="legend"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0Z M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9.5 17h5v3h-5Z"/></svg></span><strong>ARENA LEGEND</strong><small>Unlock every other badge</small></div>
       </div>
+    
+        </div>
+      </div>
     </section>
-
-    <section id="adventures" class="section-shell" aria-labelledby="adventures-title">
-      <div class="adventure-panel">
-        <div><p class="eyebrow">BEYOND THE SCOREBOARD</p><h2 id="adventures-title">ADVENTURE <em>MODE: ON.</em></h2><p>From Las Vegas trips with Dad to the next big game, the best memories happen away from the screen. Keep exploring. Keep playing. Keep making stories.</p></div>
-        <div class="adventure-mark" aria-hidden="true">✦</div>
-        <div class="memory-grid">
+    <section id="adventures" class="room room-adventures" aria-labelledby="adventures-title">
+      <div class="desert" aria-hidden="true"><span class="desert-sun"></span><span class="desert-back"></span><span class="desert-front"></span></div>
+      <div class="room-inner">
+        <header class="room-head"><p class="eyebrow">BEYOND THE SCOREBOARD</p><h2 tabindex="-1" id="adventures-title">ADVENTURE <em>MODE: ON.</em></h2><p class="room-intro">From Las Vegas trips with Dad to the next big game, the best memories happen away from the screen. Keep exploring. Keep playing. Keep making stories.</p></header>
+        <div class="room-body">
+          <div class="memory-grid">
           <details><summary>VEGAS MEMORIES <span aria-hidden="true">+</span></summary><p>The best part of any trip? The moments you share together.</p></details>
           <details><summary>GAME-NIGHT ENERGY <span aria-hidden="true">+</span></summary><p>Bring that big-game excitement wherever the next adventure takes you.</p></details>
           <details><summary>THE NEXT CHAPTER <span aria-hidden="true">+</span></summary><p>New places, new plays, and plenty more stories still to come.</p></details>
+          </div>
         </div>
       </div>
     </section>
   </main>
-  <footer><span>ETHAN // ARENA</span><span>BUILT TO PLAY. MADE TO EXPLORE.</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
 </body>
 </html>

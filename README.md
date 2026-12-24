@@ -2,17 +2,21 @@
 
 A handcrafted, sports-inspired personal website celebrating Ethan's favorite teams, flag football, and Las Vegas adventures with Dad. It is designed as a playful clubhouse rather than a team storefront.
 
+## How it's laid out
+
+The home page is a side-scrolling street. Ethan's ball rolls past nine buildings, and each building opens into its own room (one `<section class="room">` per room, shown by its `#hash`). Arrow keys, swipe, trackpad, mouse wheel or the on-screen buttons roll the ball; Space or JUMP jumps; Enter or a tap goes in; Escape or BACK TO THE STREET comes out. Bounce pads and balloons along the street are just for fun and keep no score. The header links to every room directly, so nobody has to use the ball.
+
 ## What's inside
 
-- Original responsive night-arena art direction, with team-color themes for the Bengals, Warriors, and Golden Knights
-- Optional, procedurally generated Three.js football, basketball, and hockey puck scene
+- Original illustrated art direction: every room has its own look (locker room, gym, game-show stage, jersey shop, trophy cabinet, desert). Picking the Bengals, Warriors, or Golden Knights changes the sky, the buttons, and the ball itself
+- Optional, procedurally generated Three.js football, basketball, and hockey puck scene on the street's big screen
 - **Shoot the Three:** keyboard/touch timing game, ten shots per round, device-local personal best
 - **Curry Range:** five shooting spots, shrinking release windows, saved streaks, and four flippable Curry record stories
 - **The Record Wall:** a lifetime device-local practice-make counter shared by both shooting games, milestones, and an in-page reset confirmation
 - **The Playbook:** a flag-football coach's board. Pick a route for each receiver (Go, Out, In, Slant, Curl, Reverse), run the play, toggle the blitz, and save named plays on this device. Ships with three coach's plays
 - **Quiz Hall:** Trivia Blitz with Football, Basketball and Hockey decks (8 questions each, 24 total) plus a Mixed deck of 10; best score saved per deck on this device
 - **Number Game:** match six players to their jersey numbers; a player card appears on each correct answer
-- **Trophy Case:** 13 badges with original SVG glyphs. The progress count and a NEXT UP link sit above the shelf. Nine can be earned today, and each of those badges links to the game that earns it; three are marked COMING SOON until their rooms are built; ARENA LEGEND unlocks when all others are earned. A BADGE UNLOCKED banner appears inside the game where a badge is earned (about 5 seconds, or until dismissed)
+- **Trophy Case:** 13 badges with original SVG glyphs. The progress count and a NEXT UP link sit above the shelf. Nine can be earned today, and each of those badges links to the game that earns it; three are marked COMING SOON until their rooms are built; ARENA LEGEND unlocks when all others are earned. A BADGE UNLOCKED banner floats at the top of the room where a badge is earned (about 5 seconds, or until dismissed) without moving the game
 - A personal flag-football / Curry / Vegas-with-Dad strip and expandable adventure prompts
 - Optional, **off by default** synthesized swish sound
 - Reduced-motion, keyboard-focus, WebGL failure, and mobile fallbacks
@@ -43,7 +47,7 @@ The tests are dependency-free static smoke checks. They do **not** replace a rea
 
 ## Deployment / preview
 
-The repository is currently public, but **no production deployment is configured by this change**. To publish through GitHub Pages, an authorized repository administrator can enable Pages in **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, and save **after** the pull request has been reviewed and merged. The expected URL would then be `https://huskerjeff.github.io/ethan-s-website/`, but it must be verified rather than assumed live.
+The repository is public and GitHub Pages publishes `main` at https://huskerjeff.github.io/ethan-s-website/, so merging a pull request updates the live site.
 
 Alternatively, a private preview can be hosted through a provider chosen by the owner. Do not make the repository private/public, enable publishing, or change sharing without authorization.
 
@@ -51,6 +55,7 @@ Alternatively, a private preview can be hosted through a provider chosen by the 
 
 - `index.html` — accessible semantic content and game controls
 - `styles.css` — responsive art direction, team themes, and reduced-motion styles
+- `world.js` — the street, the ball, room routing and transitions, confetti
 - `app.js` — games, trivia, badges, themes, device-local persistence, optional audio
 - `playbook.js` — The Playbook coach's board (self-contained module; announces badges with an `arena:badge` event)
 - `curry.js` — The Court ladder, record cards and shared practice counter (Node-safe data exports)
